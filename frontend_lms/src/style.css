@@ -1,0 +1,7 @@
+/* Hide the seek bar */
+.react-player__controls .react-player__seek-bar {
+    display: none;
+  }
+.asdf  {
+    color:blue
+}

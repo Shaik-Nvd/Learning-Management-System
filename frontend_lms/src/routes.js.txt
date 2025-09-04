@@ -1,0 +1,234 @@
+/* eslint-disable */
+import { Navigate, useRoutes } from 'react-router-dom';
+// layouts
+import SimpleLayout from './layouts/simple';
+//
+import BlogPage from './Learner/BlogPage';
+import UserPage from './pages/UserPage';
+import Page404 from './pages/Page404';
+import ProductsPage from './pages/ProductsPage';
+import HostLogin from './pages/HostLogin';
+import LearnerLogin from './pages/LearnerLogin';
+import AdminLogin from './pages/AdminLogin'; 
+import { getToken } from './services/LocalStorageService'
+import Register from './pages/Register'
+import ProfileForm from './pages/ProfileForm'
+import Home from './pages/Home'
+import AdminLayout from './layouts/adminDashboard/AdminLayout'
+import HostLayout from './layouts/hostDashboard/HostLayout'
+import LearnerLayout from './layouts/learnerDashboard/LearnerLayout'
+import TC from './pages/T&C'
+import AllUsers from './Admin/AllUsers'
+import AllCourses from './Admin/AllCourses'
+import CourseDetails from './Learner/CourseDetails'
+import AddCourse from './Admin/AddCourse'
+import ApplyCourse from './Learner/ApplyCourse'
+import Courses from './Host/Courses'
+import Requests from './Admin/Requests'
+import CreateCourse from './Host/CreateCourse'
+import AttendanceMarking from './Learner/Attendance';
+import Applicant from './Host/AttendanceMarking';
+import Monitoring from './Host/AttendanceMonitoring';
+import ProfileData from './pages/ProfileData'
+import SelectedProfile from './Admin/SelectedProfile'
+import SendPasswordResetEmail from './pages/SendPasswordResetEmail'
+import RequestPending from './Learner/RequestPending'
+import MyProfile from './Learner/MyProfile'
+import AdminDashboard from './Admin/AdminDashboard'
+import LearnerDashboard from './Learner/LearnerDashboard'
+import HostDashboard from './Host/HostDashboard'
+import ContactForm from './pages/Contact';
+import AllLearners from './Admin/AllLearners'
+import AllHosts from './Admin/AllHosts'
+import AllClients from './Admin/AllClients'
+import AboutUs from './pages/AboutUs'
+import NewUsers from './Admin/NewUsers'
+import SelectedUser from './Admin/SelectedUser'
+import HostDetails from './Admin/HostDetails'
+import ClientDetails from './Admin/ClientDetails'
+import LearnerDetails from './Admin/LearnerDetails'
+import ResetPassword from './pages/ResetPassword'
+import MaintainCourse from './Admin/MaintainCourse'
+import ContinueLearning from './Learner/ContinueLearning'
+// ----------------------------------------------------------------------
+
+export default function Router() {
+  // const {accessToken} = getToken()
+  const routes = useRoutes([
+    // {
+    //   path: '/',
+    //   element:{ accessToken ?     
+    //     // path: '/dashboard',
+    //     <DashboardLayout />
+        
+    //   : <LearnerLogin />}
+    //   children: [
+    //     { element: <Navigate to="/dashboard/app" />, index: true },
+    //     { path: 'app', element: <DashboardAppPage /> },
+    //     { path: 'user', element: <UserPage /> },
+    //     { path: 'products', element: <ProductsPage /> },
+    //     { path: 'blog', element: <BlogPage /> },
+    //   ]
+    // },
+    // {
+    //   path: '/',
+    //   element: <Home />,
+    // },
+    {
+      path: '/',
+      element: <SimpleLayout />,
+      children: [
+        { element: <Navigate to="/welcome" />, index: true },
+        { path: 'welcome', element: <Home /> },
+        { path: 'about', element: <AboutUs /> },
+        { path: 'contact', element: <ContactForm /> },
+        { path: 'api/user/reset/:id/:token', element: <ResetPassword /> },
+        // { path: '404', element: <Page404 /> },
+        // { path: '*', element: <Navigate to="/404" /> },
+      ],
+    },
+    {
+      path: 'register',
+      element: <Register />,
+    }, 
+    // {
+    //   path: 'contact',
+    //   element: <ContactForm />,
+    // }, 
+    // {
+    //   path: 'about',
+    //   element: <AboutUs />,
+    // }, 
+    {
+      path: 'T&C', 
+      element: <TC />,
+    },  
+    {
+      path: 'login',
+      element: <LearnerLogin />,
+    },
+    {
+      path: 'host',
+      element: <HostLogin />,
+    },
+    {
+      path: 'admin',
+      element: <AdminLogin />,
+    },
+    {
+      path: 'sendPasswordResetMail',
+      element: <SendPasswordResetEmail />,
+    },
+    {
+      path: '/learnerpage/my-course/:id',
+      element: <ContinueLearning />,
+    },
+    {
+      path: 'profileDetails',
+      element: <ProfileForm />,
+    },  
+    // {
+    //   path: 'requestPending',
+    //   element: <RequestPending />,
+    // },
+    // {
+    //   path: 'profileData',
+    //   element: <ProfileData />,
+    // },
+    {
+      path: '/learnerpage',
+      element: <LearnerLayout />,
+      children: [
+        { element: <Navigate to="/learnerpage/app" />, index: true },
+        { path: 'app', element: <LearnerDashboard /> },
+        { path: 'requestPending', element: <RequestPending /> },
+        { path: 'joinCourse', element: <ApplyCourse/>},
+        // { path: 'requestPending', element: <RequestPending /> },
+        { path: 'myProfile', element: <MyProfile />},
+        { path: 'products', element: <ProductsPage /> },
+        { path: 'blog', element: <BlogPage /> },
+        { path: 'attendance', element: <AttendanceMarking/>},
+        { path: 'user', element: <AttendanceMarking /> },
+        { path: 'course/:id', element: <CourseDetails /> },
+        // { path: 'my-course/:id', element: <ContinueLearning /> },
+      ],
+    },
+    {
+      path: '/hostpage',
+      element: <HostLayout />,
+      children: [
+        { element: <Navigate to="/hostpage/app" />, index: true },
+        { path: 'app', element: <HostDashboard /> },
+        { path: 'user', element: <UserPage /> },
+        { path: 'courses', element: <Courses /> },
+        { path: 'createCourse', element: <CreateCourse /> },
+        // { path: 'blog', element: <BlogPage /> },
+        { path: 'blog', element: <Applicant /> },
+        { path: 'monitoring', element: <Monitoring /> },
+        { path: 'course/:id', element: <CourseDetails /> },
+
+      ],
+    },
+    { 
+      path: '/adminpage',
+      element: <AdminLayout />,
+      children: [
+        { element: <Navigate to="/adminpage/app" />, index: true },
+        { path: 'app', element: <AdminDashboard /> },
+        // { path: 'user', element: <UserPage /> },
+        { path: 'learners', element: <AllLearners /> },
+        { path: 'learners/:id', element: <LearnerDetails /> },
+        { path: 'hosts', element: <AllHosts /> },
+        { path: 'hosts/:id', element: <HostDetails /> },
+        { path: 'clients', element: <AllClients /> },
+        { path: 'clients/:id', element: <ClientDetails /> },
+        { path: 'user/:id', element: <SelectedUser /> },
+        // { path: 'products', element: <ProductsPage /> },
+        { path: 'courses', element: <AllCourses /> },
+        { path: 'addCourse', element: <AddCourse /> },
+        { path: 'course/:id', element: <MaintainCourse /> },
+        { path: 'requests', element: <Requests /> },
+        { path: 'userRequests', element: <NewUsers /> },
+        { path: 'selectedProfile/:id', element: <SelectedProfile /> },
+        { path: 'blog', element: <BlogPage /> },
+      ],
+    },
+    // {
+    //   path: '/dashboard',
+    //   element: <DashboardLayout />,
+    //   children: [
+    //     { element: <Navigate to="/dashboard/app" />, index: true },
+    //     { path: 'app', element: <DashboardAppPage /> },
+    //     { path: 'user', element: <UserPage /> },
+    //     { path: 'products', element: <ProductsPage /> },
+    //     { path: 'blog', element: <BlogPage /> },
+    //   ],
+    // },
+    // {
+    //   path: '/dashboard',
+    //   element: <DashboardLayout />,
+    //   children: [
+    //     { element: <Navigate to="/dashboard/app" />, index: true },
+    //     { path: 'app', element: <DashboardAppPage /> },
+    //     { path: 'user', element: <UserPage /> },
+    //     { path: 'products', element: <ProductsPage /> },
+    //     { path: 'blog', element: <BlogPage /> },
+    //   ],
+    // },
+   
+    // {
+    //   element: <SimpleLayout />,
+    //   children: [
+    //     { element: <Navigate to="/dashboard/app" />, index: true },
+    //     { path: '404', element: <Page404 /> },
+    //     { path: '*', element: <Navigate to="/404" /> },
+    //   ],
+    // },
+    {
+      path: '*',
+      element:  <Page404 />,
+    },
+  ]);
+
+  return routes;
+}
